@@ -13,15 +13,13 @@ source:
     sha256: 0e5116c5888f916997ac65e73dfe278952f44bd313ee2768a690f1f36199babd
 
 build:
-  number: 2
+  number: 3
+  skip: not linux
 
 outputs:
   - package:
       name: libkmsxx
     build:
-      skip:
-        - win
-        - osx
       script: build.sh
       files:
         - bin/fbtest
@@ -40,7 +38,7 @@ outputs:
         - ${{ stdlib("c") }}
         - meson
         - ninja
-        - pkg-config
+        - pkgconf
       host:
         - fmt
         - libdrm
@@ -56,9 +54,6 @@ outputs:
   - package:
       name: pykms
     build:
-      skip:
-        - win
-        - osx
       script: build.sh
       files:
         - lib/python*/site-packages/pykms/pykms.so
@@ -69,7 +64,7 @@ outputs:
         - ${{ stdlib("c") }}
         - meson
         - ninja
-        - pkg-config
+        - pkgconf
       host:
         - python
         - pybind11
